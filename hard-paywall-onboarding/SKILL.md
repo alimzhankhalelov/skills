@@ -15,45 +15,82 @@ This skill provides the **exact technical blueprint, state machine logic, copywr
 
 ## 1. THE PSYCHOLOGICAL BLUEPRINT (THE ALGORITHM)
 
-You must map out the onboarding flow into these strict, non-negotiable stages before writing any code:
+You must map out the onboarding flow into these strict, non-negotiable stages before writing any code. The flow MUST be at least 30 screens long. 
 
-### Stage 1: The Frictionless Hook (Screens 1-3)
-- **Goal:** Get the user clicking immediately. Build micro-commitments.
-- **Rules:** 
-  - Massive, single-tap buttons.
-  - Binary questions (Yes/No) or simple scales.
-  - Zero cognitive load. The question must be answerable in < 1 second.
-  - *Example:* "Do you want to lose weight?" -> [Yes, absolutely] / [Just a little].
+### Phase 1: The Frictionless Hook (Screens 1-4)
+- **Goal:** Get the user clicking immediately. Build momentum and micro-commitments. Zero cognitive load.
+- **Screen 1 (The Core Desire):** 
+  - *Goal:* Identify the primary motivator.
+  - *UI:* Massive, single-tap buttons.
+  - *Copy:* "What is your main goal?" -> [Lose Weight] / [Build Muscle] / [More Energy].
+- **Screen 2 (The Identity Shift):** 
+  - *Goal:* Force a micro-commitment to change.
+  - *UI:* Binary Yes/No split buttons.
+  - *Copy:* "Are you ready to commit to building a better you?" -> [Yes, absolutely] / [Maybe later].
+- **Screen 3 (The Core Obstacle):** 
+  - *Goal:* Empathy. Show we understand their struggle.
+  - *UI:* List of large clickable cards.
+  - *Copy:* "What's held you back in the past?" -> [Lack of time] / [Lack of motivation] / [Too expensive].
+- **Screen 4 (The Timeline):** 
+  - *Goal:* Introduce urgency.
+  - *UI:* Date picker or simple timeline options.
+  - *Copy:* "When do you want to see results by?" -> [In 4 weeks] / [In 3 months] / [By a specific date].
 
-### Stage 2: Sunk Cost & Data Harvesting (Screens 4-20)
-- **Goal:** Make the user feel they have invested significant time and given highly specific data, making the resulting "custom plan" feel invaluable.
-- **Rules:**
-  - Ask detailed, specific questions (demographics, habits, pain points, desired outcomes).
-  - Use varied input methods (Sliders, Multiple Choice, Toggle grids) to avoid fatigue.
-  - *Psychological Trigger:* The more questions they answer, the harder it is to abandon the flow.
+### Phase 2: Demographic & Baseline Data (Screens 5-12)
+- **Goal:** Sunk cost starts here. Make them feel they are providing crucial data for a "calculated" plan.
+- **Screens 5-8 (Demographics):** 
+  - *Goal:* Basic stats.
+  - *UI:* Number scrollers, input fields, or simple toggles.
+  - *Copy:* Age, Gender, Height, Weight.
+- **Screens 9-12 (Current Habits):** 
+  - *Goal:* Deepen the data harvesting.
+  - *UI:* Sliders (1-10 scale), multi-select grids.
+  - *Copy:* "How often do you exercise?", "Rate your current diet (1-10)", "How many hours of sleep do you get?"
 
-### Stage 3: Affirmation & Validation (Screens 21-23)
-- **Goal:** Pause the flow to validate the user and build trust.
-- **Rules:**
-  - Show a screen that says: "You are not alone." or "78% of people in your demographic struggle with this."
-  - Show a screen that says: "You are taking the right step. Based on your answers, success is highly probable."
+### Phase 3: Deep Pain Point Extraction (Screens 13-18)
+- **Goal:** Agitate the pain, then provide the vision of the ideal state.
+- **Screens 13-15 (The "Why it failed" sequence):** 
+  - *Goal:* Address past failures so your solution feels different.
+  - *UI:* Multiple choice cards.
+  - *Copy:* "Have you tried diets before?", "Why didn't they stick?" -> [Too restrictive] / [Too complex].
+- **Screens 16-18 (The "Ideal State" Vision):** 
+  - *Goal:* Future-pacing. Make them visualize the outcome.
+  - *UI:* A visually distinct screen, maybe darker background, highlighting text.
+  - *Copy:* "Imagine waking up with boundless energy..." -> [I want this].
 
-### Stage 4: The Anticipation Engine (The Fake Loading Sequence)
-- **Goal:** Build massive perceived value for the generated plan.
-- **Rules:**
-  - The user must sit through a 3-5 second animated loading screen.
-  - *Crucial:* Cycle through text that makes it look like complex AI processing is happening:
-    - "Analyzing your responses..." -> "Comparing against 10,000+ data points..." -> "Structuring your daily routine..." -> "Finalizing your custom plan..."
-  - Use `framer-motion` for a smooth, slow-filling progress bar.
+### Phase 4: Affirmation & System Buy-In (Screens 19-24)
+- **Goal:** Validate the user, build authority, and explain *how* the app works.
+- **Screen 19 (The Pivot/Validation):** 
+  - *Goal:* Pause the flow to build trust.
+  - *UI:* No input required, just a "Continue" button. High-impact typography.
+  - *Copy:* "Based on your answers, your goal is highly achievable." OR "78% of people with your profile struggle with this, but succeed with our system."
+- **Screens 20-22 (Educational/Authority):** 
+  - *Goal:* Explain the unique mechanism.
+  - *UI:* Infographic style cards or simple text with icons.
+  - *Copy:* "Did you know that 90% of diets fail because of X? Our app uses Y to prevent that."
+- **Screens 23-24 (Final Commitment):** 
+  - *Goal:* Lock them in before the paywall.
+  - *UI:* Checkbox list or a signature-style button.
+  - *Copy:* "We are building your plan. Are you ready to commit 10 minutes a day?"
 
-### Stage 5: The Hard Paywall & The Lock-In (Screens 25+)
-- **Goal:** Convert the highly-invested user.
-- **Rules:**
-  - **Header:** "Your personalized plan is ready."
-  - **Social Proof:** Show a 4.9★ rating right above the CTA.
-  - **The Offer:** Anchor pricing. Show a high "Standard Price" crossed out, next to their "Custom Plan Price".
-  - **The CTA:** "Get My Plan" or "Unlock My Routine".
-  - **The Safety Net (Discount Retention):** If the user clicks the "X" or tries to go back, intercept them with a modal: "Wait! Get 80% off your first month." Use a "Spin the Wheel" or countdown timer for extreme urgency.
+### Phase 5: The Anticipation Engine & Paywall (Screens 25-30+)
+- **Goal:** Build massive perceived value, present the offer, and catch exits.
+- **Screen 25 (The Fake Loading Sequence):** 
+  - *Goal:* Simulate complex AI generation.
+  - *UI:* Smooth progress bar, cycling text ("Analyzing metabolism...", "Structuring routine...").
+- **Screen 26 (The "Plan Ready" Teaser):** 
+  - *Goal:* High ROI promise without revealing the details.
+  - *UI:* Blurred background chart, lock icon.
+  - *Copy:* "Your personalized plan is ready."
+- **Screen 27 (The Hard Paywall):** 
+  - *Goal:* Conversion.
+  - *UI:* Price anchor (crossed-out high price vs. low price), 4.9★ Social Proof.
+  - *Copy:* "Unlock your custom plan for just $X/month."
+- **Screen 28 (The Exit Intent / Discount Retention):** 
+  - *Goal:* Catch users who try to close the paywall.
+  - *UI:* A modal triggered if they click 'X'. "Wait! Get 80% off your first month." (Spin the wheel or countdown timer).
+- **Screens 29-30 (Checkout & Welcome):** 
+  - Stripe/Apple Pay integration, followed by the actual app dashboard.
 
 ---
 
