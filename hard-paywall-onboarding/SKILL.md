@@ -19,6 +19,7 @@ You must map out the onboarding flow into these strict, non-negotiable stages be
 
 ### Phase 1: The Frictionless Hook (Screens 1-4)
 - **Goal:** Get the user clicking immediately. Build momentum and micro-commitments. Zero cognitive load.
+- **WHY IT WORKS:** *Bypassing the Amygdala & Foot-in-the-Door.* The human brain resists cognitive effort. By making the first 3 questions binary or incredibly simple, we prevent friction. Once the user clicks the first button, cognitive dissonance forces them to align their identity with the action.
 - **Screen 1 (The Core Desire):** 
   - *Goal:* Identify the primary motivator.
   - *UI:* Massive, single-tap buttons.
@@ -38,6 +39,7 @@ You must map out the onboarding flow into these strict, non-negotiable stages be
 
 ### Phase 2: Demographic & Baseline Data (Screens 5-12)
 - **Goal:** Sunk cost starts here. Make them feel they are providing crucial data for a "calculated" plan.
+- **WHY IT WORKS:** *The IKEA Effect & Sunk Cost Fallacy.* People place disproportionately high value on things they partially created. By forcing the user to input their data, they are "building" their own plan. The more screens they complete, the harder it becomes to abandon the flow.
 - **Screens 5-8 (Demographics):** 
   - *Goal:* Basic stats.
   - *UI:* Number scrollers, input fields, or simple toggles.
@@ -49,6 +51,7 @@ You must map out the onboarding flow into these strict, non-negotiable stages be
 
 ### Phase 3: Deep Pain Point Extraction (Screens 13-18)
 - **Goal:** Agitate the pain, then provide the vision of the ideal state.
+- **WHY IT WORKS:** *Loss Aversion & Ego Deflation.* People are twice as motivated to avoid pain as they are to acquire gain. By forcing them to acknowledge past failures ("Why didn't past diets stick?"), we temporarily lower their ego defenses.
 - **Screens 13-15 (The "Why it failed" sequence):** 
   - *Goal:* Address past failures so your solution feels different.
   - *UI:* Multiple choice cards.
@@ -60,6 +63,7 @@ You must map out the onboarding flow into these strict, non-negotiable stages be
 
 ### Phase 4: Affirmation & System Buy-In (Screens 19-24)
 - **Goal:** Validate the user, build authority, and explain *how* the app works.
+- **WHY IT WORKS:** *The Barnum Effect & Authority Bias.* Telling them "78% of people like you struggle with this" removes their personal shame. It shifts the blame from them to "the old way," positioning the app as the undeniable authority.
 - **Screen 19 (The Pivot/Validation):** 
   - *Goal:* Pause the flow to build trust.
   - *UI:* No input required, just a "Continue" button. High-impact typography.
@@ -75,6 +79,7 @@ You must map out the onboarding flow into these strict, non-negotiable stages be
 
 ### Phase 5: The Anticipation Engine & Paywall (Screens 25-30+)
 - **Goal:** Build massive perceived value, present the offer, and catch exits.
+- **WHY IT WORKS:** *The Labor Illusion.* If an algorithm generates a plan in 0.1 seconds, it feels cheap. If the app forces them to wait 4 seconds while it "Analyzes 15,000 data points," the perceived value skyrockets, justifying the anchor price on the paywall.
 - **Screen 25 (The Fake Loading Sequence):** 
   - *Goal:* Simulate complex AI generation.
   - *UI:* Smooth progress bar, cycling text ("Analyzing metabolism...", "Structuring routine...").
