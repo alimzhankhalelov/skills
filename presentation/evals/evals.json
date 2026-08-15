@@ -1,0 +1,23 @@
+{
+  "skill_name": "presentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a 20-slide investor pitch deck for our AI video platform in the Higgsfield theme, using English slides and Russian speaker notes.",
+      "expected_output": "Interactive HTML slide deck based on VC Pitch Vector with market pain, unit economics, SVG motion diagrams, and presenter notes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need an executive presentation for C-Level to approve our billing refactoring budget using the Minto Pyramid and Vercel theme.",
+      "expected_output": "HTML slide deck based on Upward/Strategic Vector with Minto Pyramid structure, metric callouts, and ROI justification.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Prepare a DevRel tech talk deck for a developer meetup explaining our migration to WebGPU and WebAssembly video processing.",
+      "expected_output": "HTML slide deck based on DevRel Vector with system design SVG flows, code comparison cards, and deep dive takeaways.",
+      "files": []
+    }
+  ]
+}

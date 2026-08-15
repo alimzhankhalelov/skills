@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strategic Storytelling Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1113;
+    --bg-panel: #1c1e20;
+    --text-main: #f7f7f8;
+    --text-muted: #898a8b;
+    --accent: #d1fe17;
+    --accent-2: #ff005b;
+    --border: #262626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body, html {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+  .deck-container {
+    width: 100vw; height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide {
+    display: none;
+    width: 100%; height: 100%;
+    padding: 60px 80px;
+    position: absolute; top: 0; left: 0;
+    flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .slide.is-active {
+    display: flex;
+  }
+  h1, h2, h3, h4, .h1, .h2, .h3, .kicker, .huge-text {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-main);
+  }
+  .kicker {
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .h1 { font-size: 80px; font-weight: 700; line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px; }
+  .h2 { font-size: 56px; font-weight: 700; line-height: 1.2; letter-spacing: -1.5px; margin-bottom: 24px; }
+  .lede { font-size: 24px; color: var(--text-muted); line-height: 1.5; max-width: 800px; }
+  .huge-text { font-size: 200px; font-weight: 700; color: var(--accent); line-height: 1; letter-spacing: -6px; }
+  .huge-text.red { color: var(--accent-2); }
+  
+  /* Animations */
+  @keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes blurReveal {
+    0% { opacity: 0; filter: blur(12px); transform: translateY(10px); }
+    100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+  }
+  @keyframes floatSmooth {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pathDraw {
+    0% { stroke-dashoffset: 400; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .motion-reveal { animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+  .motion-blur { animation: blurReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+  .delay-1 { animation-delay: 0.12s; }
+  .delay-2 { animation-delay: 0.24s; }
+  .delay-3 { animation-delay: 0.36s; }
+  .ambientFloat { animation: floatSmooth 4s ease-in-out infinite; }
+  .svg-path-draw { stroke-dasharray: 400; stroke-dashoffset: 400; animation: pathDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  
+  .interactive-chip {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 32px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+  .interactive-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(209, 254, 23, 0.15);
+  }
+  
+  /* Progress Bar & Footer */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 4px;
+    background: var(--accent);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+  }
+  .footer-hints {
+    position: fixed; bottom: 16px; left: 20px;
+    font-size: 12px; color: var(--text-muted);
+    font-family: 'Inter', sans-serif; pointer-events: none; z-index: 100;
+  }
+  .slide-counter {
+    position: fixed; bottom: 16px; right: 20px;
+    font-size: 14px; font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-muted); z-index: 100;
+  }
+  
+  /* Presenter Notes Overlay */
+  aside.notes { display: none; }
+  .presenter-overlay {
+    display: none;
+    position: fixed; bottom: 0; left: 0; width: 100%; max-height: 240px;
+    background: rgba(28, 30, 32, 0.95);
+    backdrop-filter: blur(16px);
+    border-top: 2px solid var(--accent);
+    padding: 24px 32px;
+    color: #ffffff;
+    font-size: 20px; line-height: 1.5;
+    z-index: 1000; overflow-y: auto;
+  }
+  .presenter-overlay.is-open { display: block; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="deck-container">
+  <!-- SLIDE 1 -->
+  <section class="slide is-active center-slide">
+    <div class="kicker motion-reveal">01 · VISION</div>
+    <h1 class="h1 motion-blur delay-1">The Future of <span style="color:var(--accent)">Product Storytelling</span></h1>
+    <p class="lede motion-blur delay-2">Unlocking 10x clarity through strategic narrative engineering.</p>
+    <aside class="notes">
+      <p>Welcome everyone. Today we are exploring how narrative architecture transforms complex product vision into executive alignment.</p>
+    </aside>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide center-slide">
+    <div class="kicker motion-reveal">02 · THE BOTTLENECK</div>
+    <div class="huge-text motion-blur delay-1 red">80%</div>
+    <h2 class="h2 motion-blur delay-2">of pitch decks fail to articulate the core ROI.</h2>
+    <aside class="notes">
+      <p>80% of decks fail because they cram multiple unranked points into walls of text, losing the audience on slide 3.</p>
+    </aside>
+  </section>
+</div>
+
+<div class="footer-hints">
+  [←] [→] Navigate · [S] Speaker Script · [F] Fullscreen
+</div>
+<div class="slide-counter" id="slideCounter">1 / 2</div>
+
+<div class="presenter-overlay" id="presenterOverlay">
+  <div style="font-size: 13px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 700;">Speaker Script (Press S to toggle)</div>
+  <div id="notesContent"></div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const progressBar = document.getElementById('progressBar');
+  const slideCounter = document.getElementById('slideCounter');
+  const presenterOverlay = document.getElementById('presenterOverlay');
+  const notesContent = document.getElementById('notesContent');
+
+  function updateSlide(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    currentSlide = idx;
+    
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === currentSlide);
+    });
+    
+    progressBar.style.width = ((currentSlide + 1) / slides.length * 100) + '%';
+    slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+    
+    const activeSlide = slides[currentSlide];
+    const notes = activeSlide.querySelector('aside.notes');
+    notesContent.innerHTML = notes ? notes.innerHTML : '<em>No speaker notes for this slide.</em>';
+    
+    location.hash = '/' + (currentSlide + 1);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      updateSlide(currentSlide + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      updateSlide(currentSlide - 1);
+    } else if (e.key === 's' || e.key === 'S') {
+      presenterOverlay.classList.toggle('is-open');
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  const hashMatch = window.location.hash.match(/#\/(\d+)/);
+  if (hashMatch) {
+    updateSlide(parseInt(hashMatch[1], 10) - 1);
+  } else {
+    updateSlide(0);
+  }
+</script>
+</body>
+</html>
