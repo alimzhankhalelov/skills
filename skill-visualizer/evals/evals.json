@@ -1,0 +1,23 @@
+{
+  "skill_name": "skill-flowchart-viz",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create an interactive 16:9 HTML flowchart visualization for the 'code-reviewer' workflow, showing how it pulls Git diffs, runs deterministic linters, gates with AST checks, calls a security subagent, auto-fixes styling issues in a loop, and outputs walkthrough.md.",
+      "expected_output": "A standalone, production-ready HTML file with 16:9 aspect ratio, dark/light theme, step-by-step playback simulation, zoom/pan controls, node details drawer, and 1-click iframe embed snippet.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Generate a 16:9 embeddable flowchart HTML for a multi-agent RAG pipeline: Query parsing -> CategoryRouter -> Cache check (Decision) -> If hit: return response, If miss: Parallel Subagents (Web search + Vector search) -> Reranker -> NotebookLM-style Grounding verification -> Output.",
+      "expected_output": "A clean, responsive 16:9 HTML flowchart with accurate coordinates, branching logic, loop-backs, step highlight, and embed code snippet.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Visualize the full lifecycle of the /loop 0-to-1 orchestrator skill into an interactive 16:9 flowchart HTML file for my blog post.",
+      "expected_output": "An interactive standalone HTML visualization highlighting Spec -> Plan -> Subagent Build -> Test -> Review -> Commit with 16:9 responsive wrapper.",
+      "files": []
+    }
+  ]
+}
