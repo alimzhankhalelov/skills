@@ -1,25 +1,25 @@
 ---
-import { Search, Sparkles, X, ArrowRight, FileText } from 'lucide-astro';
+import { Search, X } from 'lucide-astro';
 import { getAllWikiPages } from '../lib/wiki-loader';
 
 const allPages = getAllWikiPages().filter(p => p.visibility === 'public');
 ---
 
-<div id="search-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-start justify-center pt-20 px-4">
-  <div id="search-modal-card" class="bg-white dark:bg-[#161618] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
+<div id="search-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-start justify-center pt-16 px-4">
+  <div id="search-modal-card" class="bg-[#FBFBFA] dark:bg-[#111113] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
     
     <!-- Input Bar -->
-    <div class="p-4 flex items-center gap-3 bg-zinc-50 dark:bg-[#111111]">
-      <Search class="w-5 h-5 text-zinc-400 shrink-0" />
+    <div class="p-3 flex items-center gap-3 bg-[#EBEBE8] dark:bg-[#1C1C20] m-2 rounded-xl">
+      <Search class="w-5 h-5 text-zinc-500 shrink-0" />
       <input 
         id="search-input" 
         type="text" 
-        placeholder="Search documentation..." 
-        class="w-full bg-transparent border-0 text-base text-zinc-900 dark:text-zinc-100 focus:outline-none placeholder:text-zinc-500 font-sans"
+        placeholder="Поиск..." 
+        class="w-full bg-transparent border-0 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none placeholder:text-zinc-500 font-sans"
         autofocus
       />
-      <button id="close-search" type="button" class="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-white cursor-pointer" title="Close">
-        <X class="w-5 h-5" />
+      <button id="close-search" type="button" class="p-1 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer" title="Закрыть">
+        <X class="w-4 h-4" />
       </button>
     </div>
 
@@ -32,14 +32,14 @@ const allPages = getAllWikiPages().filter(p => p.visibility === 'public');
             data-title={page.title.toLowerCase()}
             data-slug={page.slug.toLowerCase()}
             data-summary={(page.summary || '').toLowerCase()}
-            class="doc-search-item flex items-center justify-between p-3 rounded-xl bg-transparent hover:bg-zinc-100 dark:hover:bg-[#202024] transition-colors group"
+            class="doc-search-item flex items-center justify-between p-3 rounded-xl hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] transition-colors group"
           >
             <div class="min-w-0 pr-4">
-              <div class="font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate text-base">
+              <div class="font-semibold text-zinc-900 dark:text-zinc-100 transition-colors truncate text-sm">
                 {page.title}
               </div>
               {page.summary && (
-                <div class="text-sm text-zinc-500 dark:text-zinc-400 truncate mt-1">
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
                   {page.summary}
                 </div>
               )}
@@ -49,14 +49,14 @@ const allPages = getAllWikiPages().filter(p => p.visibility === 'public');
         ))}
       </div>
 
-      <div id="no-results" class="hidden text-center py-8 text-zinc-400 text-sm">
-        No matching pages found.
+      <div id="no-results" class="hidden text-center py-6 text-zinc-500 text-xs">
+        Ничего не найдено.
       </div>
     </div>
 
-    <div class="px-4 py-3 bg-zinc-50 dark:bg-[#111111] flex items-center justify-between text-xs text-zinc-500 font-mono">
-      <span>ESC to close</span>
-      <span>{allPages.length} pages</span>
+    <div class="px-4 py-2.5 bg-[#FBFBFA] dark:bg-[#111113] flex items-center justify-between text-xs text-zinc-500 font-mono">
+      <span>ESC для выхода</span>
+      <span>{allPages.length} документов</span>
     </div>
 
   </div>

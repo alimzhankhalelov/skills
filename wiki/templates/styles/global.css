@@ -12,8 +12,8 @@
   }
   
   body {
-    @apply bg-[#F6F5F4] dark:bg-[#0C0C0E] text-[#31302E] dark:text-[#E4E4E7] antialiased font-sans transition-colors duration-150 text-[16.5px] leading-[1.75];
-    letter-spacing: -0.012em;
+    @apply bg-[#FBFBFA] dark:bg-[#111113] text-[#18181B] dark:text-[#E4E4E7] antialiased font-sans transition-colors duration-150 text-[16px] leading-[1.7];
+    letter-spacing: -0.01em;
   }
 
   /* Custom Clean Minimalist Scrollbar */
@@ -25,30 +25,30 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-zinc-300 dark:bg-zinc-800 rounded-full;
+    @apply bg-[#D4D4D8] dark:bg-[#27272A] rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-400 dark:bg-zinc-700;
+    @apply bg-[#A1A1AA] dark:bg-[#3F3F46];
   }
 }
 
-/* Notion & Google Sans Editorial Prose */
+/* Hyper-Minimalist Prose with Crisp Contrast and Clean Inline Code */
 .prose {
-  @apply text-[#31302E] dark:text-[#D4D4D8] text-[16.5px] leading-[1.8];
+  @apply text-[#27272A] dark:text-[#D4D4D8] text-[16px] leading-[1.8];
 }
 
 .prose h1 {
-  @apply text-2xl sm:text-3xl font-bold text-[#191919] dark:text-[#F4F4F5] mt-10 mb-4 tracking-tight;
+  @apply text-3xl sm:text-4xl font-extrabold text-[#09090B] dark:text-[#FAFAFA] mt-10 mb-4 tracking-tight;
   letter-spacing: -0.025em;
 }
 
 .prose h2 {
-  @apply text-xl sm:text-2xl font-bold text-[#191919] dark:text-[#F4F4F5] mt-9 mb-3.5 tracking-tight border-b border-[#E6E6E6] dark:border-[#222226] pb-2;
+  @apply text-xl sm:text-2xl font-bold text-[#09090B] dark:text-[#FAFAFA] mt-9 mb-3.5 tracking-tight border-none pb-1;
   letter-spacing: -0.02em;
 }
 
 .prose h3 {
-  @apply text-lg sm:text-xl font-semibold text-[#191919] dark:text-[#F4F4F5] mt-7 mb-2.5 tracking-tight;
+  @apply text-lg sm:text-xl font-semibold text-[#09090B] dark:text-[#FAFAFA] mt-7 mb-2.5 tracking-tight border-none;
   letter-spacing: -0.015em;
 }
 
@@ -57,23 +57,24 @@
 }
 
 .prose a {
-  @apply text-[#0075DE] dark:text-[#38BDF8] hover:underline font-medium;
+  @apply text-[#0969DA] dark:text-[#58A6FF] hover:underline font-medium;
 }
 
-.prose code {
-  @apply font-mono text-[14px] px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-[#1A1A1E] text-[#191919] dark:text-zinc-200 border border-zinc-300/60 dark:border-zinc-700/60 font-normal;
+/* Crisp, natural inline code */
+.prose code:not(pre code) {
+  @apply font-mono text-[0.88em] px-1.5 py-0.5 rounded-md bg-[#EBEBE8] dark:bg-[#222226] text-[#18181B] dark:text-[#EDEDED] font-normal border-none;
 }
 
 .prose pre:not(.mermaid) {
-  @apply p-5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-200 my-6 text-[13.5px] overflow-x-auto font-mono leading-relaxed;
+  @apply p-5 rounded-2xl bg-[#EBEBE8] dark:bg-[#18181C] text-[#18181B] dark:text-[#EDEDED] border-none my-6 text-[14px] overflow-x-auto font-mono leading-relaxed;
 }
 
 .prose pre:not(.mermaid) code {
-  @apply bg-transparent border-0 text-zinc-200 p-0 text-[13.5px];
+  @apply bg-transparent border-none text-inherit p-0 text-[14px];
 }
 
 .prose pre.mermaid {
-  @apply bg-transparent border-0 text-inherit p-0 m-0 shadow-none;
+  @apply bg-transparent border-none text-inherit p-0 m-0 shadow-none;
 }
 
 .prose pre.mermaid svg {
@@ -94,9 +95,9 @@
 }
 
 .prose blockquote {
-  @apply border-l-4 border-blue-500/60 pl-4 py-1.5 italic text-zinc-600 dark:text-zinc-400 my-5 bg-blue-500/5 rounded-r-lg;
+  @apply pl-4 py-2 italic text-[#71717A] dark:text-[#A1A1AA] my-5 bg-[#EBEBE8] dark:bg-[#1C1C20] rounded-xl border-none;
 }
 
 .prose strong {
-  @apply text-zinc-950 dark:text-white font-semibold;
+  @apply text-[#09090B] dark:text-[#FFFFFF] font-semibold;
 }

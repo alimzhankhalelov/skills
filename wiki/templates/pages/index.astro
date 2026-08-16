@@ -1,7 +1,7 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
 import { getAllWikiPages } from '../lib/wiki-loader';
-import { ArrowRight, ChevronDown } from 'lucide-astro';
+import { ArrowRight } from 'lucide-astro';
 
 const allPages = getAllWikiPages();
 const publicPages = allPages.filter((p) => p.visibility === 'public');
@@ -16,35 +16,35 @@ const publicPages = allPages.filter((p) => p.visibility === 'public');
   <div class="space-y-8 pb-10 text-left">
     
     <div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight mb-4">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-[#09090B] dark:text-[#FAFAFA] tracking-tight leading-tight mb-4">
         Documentation
       </h1>
-      <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+      <p class="text-lg text-[#71717A] dark:text-[#A1A1AA] max-w-2xl leading-relaxed">
         Project documentation and architecture knowledge base.
       </p>
     </div>
 
-    <!-- Minimal Cards Grid for Public Pages -->
-    <div class="pt-6">
+    <!-- Clean, High-Contrast Minimal Cards Grid for Public Pages -->
+    <div class="pt-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {publicPages.map((page) => (
           <a
             href={`/${page.slug}`}
             data-astro-prefetch="hover"
-            class="group p-5 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors flex flex-col justify-between"
+            class="group p-5 rounded-2xl bg-[#EBEBE8] dark:bg-[#1C1C20] hover:bg-[#E2E2DE] dark:hover:bg-[#25252A] transition-all flex flex-col justify-between"
           >
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-200 dark:bg-zinc-700/60 text-zinc-800 dark:text-zinc-200 font-semibold uppercase">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-[#DFDFDC] dark:bg-[#27272C] text-[#27272A] dark:text-[#D4D4D8] font-semibold uppercase">
                   {page.category}
                 </span>
-                <ArrowRight class="w-4 h-4 text-zinc-400 group-hover:translate-x-1 group-hover:text-zinc-950 dark:group-hover:text-white transition-all" />
+                <ArrowRight class="w-4 h-4 text-[#71717A] dark:text-[#A1A1AA] group-hover:translate-x-1 group-hover:text-black dark:group-hover:text-white transition-all" />
               </div>
-              <h2 class="font-bold text-zinc-900 dark:text-white text-lg mb-2">
+              <h2 class="font-bold text-[#09090B] dark:text-[#FAFAFA] text-lg mb-2">
                 {page.title}
               </h2>
               {page.summary && (
-                <p class="text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2 leading-relaxed">
+                <p class="text-[#71717A] dark:text-[#A1A1AA] text-sm line-clamp-2 leading-relaxed">
                   {page.summary}
                 </p>
               )}
