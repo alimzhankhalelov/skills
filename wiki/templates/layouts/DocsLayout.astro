@@ -139,11 +139,11 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
     </header>
 
     <!-- Main Container: Aligned Top Baseline -->
-    <div class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 flex gap-8 lg:gap-12 flex-1 min-w-0 overflow-x-hidden">
+    <div class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 flex gap-8 lg:gap-12 flex-1 min-w-0 overflow-x-hidden items-start">
       
-      <!-- Desktop Sidebar -->
-      <aside class="w-72 shrink-0 hidden md:block select-none text-left">
-        <div class="sticky top-20 space-y-6">
+      <!-- Desktop Sidebar: Zero Top Offset, Aligned with Content Top -->
+      <aside class="w-72 shrink-0 hidden md:block select-none text-left sticky top-0 self-start">
+        <div class="space-y-6">
           
           {publicPages.length > 0 && (
             <div class="folder-group" data-folder-id="public-docs">
@@ -211,10 +211,10 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
         <slot />
       </main>
 
-      <!-- Right Outline Navigation (TOC): Aligned Top Baseline -->
+      <!-- Right Outline Navigation (TOC): Zero Top Offset, Aligned with Content Top -->
       {headings && headings.length > 0 && (
-        <aside class="w-64 shrink-0 hidden xl:block select-none text-left">
-          <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pl-6">
+        <aside class="w-64 shrink-0 hidden xl:block select-none text-left sticky top-0 self-start">
+          <div class="max-h-[calc(100vh-5rem)] overflow-y-auto pl-6">
             <ul class="space-y-2.5 text-[14.5px]">
               {headings.map((h) => (
                 <li class={h.depth === 3 ? 'pl-3.5' : ''}>
