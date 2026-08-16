@@ -1,0 +1,58 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { getAllWikiPages } from '../lib/wiki-loader';
+import { ArrowRight, ChevronDown } from 'lucide-astro';
+
+const allPages = getAllWikiPages();
+const publicPages = allPages.filter((p) => p.visibility === 'public');
+---
+
+<DocsLayout 
+  title="Documentation" 
+  summary="Documentation Hub" 
+  currentSlug="index"
+  allPages={allPages}
+>
+  <div class="space-y-8 pb-10 text-left">
+    
+    <div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight mb-4">
+        Documentation
+      </h1>
+      <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+        Project documentation and architecture knowledge base.
+      </p>
+    </div>
+
+    <!-- Minimal Cards Grid for Public Pages -->
+    <div class="pt-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {publicPages.map((page) => (
+          <a
+            href={`/${page.slug}`}
+            data-astro-prefetch="hover"
+            class="group p-5 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-200 dark:bg-zinc-700/60 text-zinc-800 dark:text-zinc-200 font-semibold uppercase">
+                  {page.category}
+                </span>
+                <ArrowRight class="w-4 h-4 text-zinc-400 group-hover:translate-x-1 group-hover:text-zinc-950 dark:group-hover:text-white transition-all" />
+              </div>
+              <h2 class="font-bold text-zinc-900 dark:text-white text-lg mb-2">
+                {page.title}
+              </h2>
+              {page.summary && (
+                <p class="text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2 leading-relaxed">
+                  {page.summary}
+                </p>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</DocsLayout>

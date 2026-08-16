@@ -1,0 +1,131 @@
+---
+import { Search, Sparkles, X, ArrowRight, FileText } from 'lucide-astro';
+import { getAllWikiPages } from '../lib/wiki-loader';
+
+const allPages = getAllWikiPages().filter(p => p.visibility === 'public');
+---
+
+<div id="search-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-start justify-center pt-20 px-4">
+  <div id="search-modal-card" class="bg-white dark:bg-[#161618] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
+    
+    <!-- Input Bar -->
+    <div class="p-4 flex items-center gap-3 bg-zinc-50 dark:bg-[#111111]">
+      <Search class="w-5 h-5 text-zinc-400 shrink-0" />
+      <input 
+        id="search-input" 
+        type="text" 
+        placeholder="Search documentation..." 
+        class="w-full bg-transparent border-0 text-base text-zinc-900 dark:text-zinc-100 focus:outline-none placeholder:text-zinc-500 font-sans"
+        autofocus
+      />
+      <button id="close-search" type="button" class="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-white cursor-pointer" title="Close">
+        <X class="w-5 h-5" />
+      </button>
+    </div>
+
+    <!-- Results Container -->
+    <div id="search-results-box" class="p-3 max-h-96 overflow-y-auto space-y-1 text-left">
+      <div id="docs-list" class="space-y-1">
+        {allPages.map(page => (
+          <a 
+            href={`/${page.slug}`} 
+            data-title={page.title.toLowerCase()}
+            data-slug={page.slug.toLowerCase()}
+            data-summary={(page.summary || '').toLowerCase()}
+            class="doc-search-item flex items-center justify-between p-3 rounded-xl bg-transparent hover:bg-zinc-100 dark:hover:bg-[#202024] transition-colors group"
+          >
+            <div class="min-w-0 pr-4">
+              <div class="font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate text-base">
+                {page.title}
+              </div>
+              {page.summary && (
+                <div class="text-sm text-zinc-500 dark:text-zinc-400 truncate mt-1">
+                  {page.summary}
+                </div>
+              )}
+            </div>
+            <span class="text-xs text-zinc-400 font-mono shrink-0">/{page.slug}</span>
+          </a>
+        ))}
+      </div>
+
+      <div id="no-results" class="hidden text-center py-8 text-zinc-400 text-sm">
+        No matching pages found.
+      </div>
+    </div>
+
+    <div class="px-4 py-3 bg-zinc-50 dark:bg-[#111111] flex items-center justify-between text-xs text-zinc-500 font-mono">
+      <span>ESC to close</span>
+      <span>{allPages.length} pages</span>
+    </div>
+
+  </div>
+</div>
+
+<script is:inline define:vars={{ allPages }}>
+  function initSearchModal() {
+    const searchModal = document.getElementById('search-modal');
+    if (!searchModal || searchModal.dataset.bound) return;
+    searchModal.dataset.bound = 'true';
+
+    const searchTrigger = document.getElementById('search-trigger');
+    const closeSearch = document.getElementById('close-search');
+    const searchInput = document.getElementById('search-input');
+
+    function openModal() {
+      searchModal?.classList.remove('hidden');
+      searchModal?.classList.add('flex');
+      setTimeout(() => searchInput?.focus(), 50);
+    }
+
+    function closeModal() {
+      searchModal?.classList.add('hidden');
+      searchModal?.classList.remove('flex');
+    }
+
+    function handleSearch() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const docItems = document.querySelectorAll('.doc-search-item');
+      const noResults = document.getElementById('no-results');
+      let matchCount = 0;
+
+      docItems.forEach(item => {
+        const title = item.getAttribute('data-title') || '';
+        const slug = item.getAttribute('data-slug') || '';
+        const summary = item.getAttribute('data-summary') || '';
+
+        const isMatch = !q || title.includes(q) || slug.includes(q) || summary.includes(q);
+        if (isMatch) {
+          item.classList.remove('hidden');
+          matchCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (noResults) {
+        if (matchCount === 0) noResults.classList.remove('hidden');
+        else noResults.classList.add('hidden');
+      }
+    }
+
+    searchTrigger?.addEventListener('click', openModal);
+    closeSearch?.addEventListener('click', closeModal);
+    searchInput?.addEventListener('input', handleSearch);
+
+    searchModal?.addEventListener('click', (e) => {
+      if (e.target === searchModal) closeModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        openModal();
+      }
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initSearchModal);
+  document.addEventListener('astro:page-load', initSearchModal);
+</script>
