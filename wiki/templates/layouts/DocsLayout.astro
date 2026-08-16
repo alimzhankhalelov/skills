@@ -138,29 +138,30 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
       </div>
     </header>
 
-    <div class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 flex gap-8 lg:gap-12 flex-1 min-w-0 overflow-x-hidden">
+    <!-- Main Container: Aligned Top Baseline -->
+    <div class="max-w-[1720px] w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 flex gap-8 lg:gap-12 flex-1 min-w-0 overflow-x-hidden">
       
       <!-- Desktop Sidebar -->
       <aside class="w-72 shrink-0 hidden md:block select-none text-left">
-        <div class="sticky top-24 space-y-8">
+        <div class="sticky top-20 space-y-6">
           
           {publicPages.length > 0 && (
             <div class="folder-group" data-folder-id="public-docs">
               <button
                 type="button"
-                class="folder-toggle flex items-center justify-between w-full text-left py-2.5 px-3 rounded-xl text-[16px] font-bold text-zinc-900 dark:text-zinc-100 hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] transition-colors cursor-pointer group"
+                class="folder-toggle flex items-center justify-between w-full text-left py-2 px-3 rounded-xl text-[15.5px] font-bold text-zinc-900 dark:text-zinc-100 hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] transition-colors cursor-pointer group"
               >
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2.5">
                   <Eye class="w-4 h-4 text-zinc-500" />
                   <span>Public</span>
                 </div>
                 <ChevronDown class="folder-chevron w-4 h-4 text-zinc-500 transition-transform duration-200" />
               </button>
-              <nav class="space-y-1 mt-2 pl-3 ml-2.5">
+              <nav class="space-y-1 mt-1.5 pl-3 ml-2.5">
                 {publicPages.map((page) => (
                   <a
                     href={`/${page.slug}`}
-                    class={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-all ${
+                    class={`flex items-center gap-3 px-3 py-2 rounded-xl text-[15.5px] font-medium transition-all ${
                       currentSlug === page.slug
                         ? 'bg-[#E4E4E0] dark:bg-[#25252A] text-zinc-950 dark:text-white font-semibold'
                         : 'text-zinc-600 dark:text-zinc-400 hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] hover:text-zinc-950 dark:hover:text-zinc-200'
@@ -177,19 +178,19 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
             <div class="folder-group" data-folder-id="private-docs">
               <button
                 type="button"
-                class="folder-toggle flex items-center justify-between w-full text-left py-2.5 px-3 rounded-xl text-[16px] font-bold text-zinc-900 dark:text-zinc-100 hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] transition-colors cursor-pointer group"
+                class="folder-toggle flex items-center justify-between w-full text-left py-2 px-3 rounded-xl text-[15.5px] font-bold text-zinc-900 dark:text-zinc-100 hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] transition-colors cursor-pointer group"
               >
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2.5">
                   <EyeOff class="w-4 h-4 text-zinc-500" />
                   <span>Private</span>
                 </div>
                 <ChevronDown class="folder-chevron w-4 h-4 text-zinc-500 transition-transform duration-200" />
               </button>
-              <nav class="space-y-1 mt-2 pl-3 ml-2.5">
+              <nav class="space-y-1 mt-1.5 pl-3 ml-2.5">
                 {privatePages.map((page) => (
                   <a
                     href={`/${page.slug}`}
-                    class={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-all ${
+                    class={`flex items-center gap-3 px-3 py-2 rounded-xl text-[15.5px] font-medium transition-all ${
                       currentSlug === page.slug
                         ? 'bg-[#E4E4E0] dark:bg-[#25252A] text-zinc-950 dark:text-white font-semibold'
                         : 'text-zinc-600 dark:text-zinc-400 hover:bg-[#EBEBE8] dark:hover:bg-[#1C1C20] hover:text-zinc-950 dark:hover:text-zinc-200'
@@ -210,21 +211,23 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
         <slot />
       </main>
 
-      <!-- Right Outline Navigation (TOC) -->
+      <!-- Right Outline Navigation (TOC): Aligned Top Baseline -->
       {headings && headings.length > 0 && (
-        <aside class="w-64 shrink-0 hidden xl:block sticky top-24 h-[calc(100vh-6rem)] overflow-y-auto pl-6 text-left">
-          <ul class="space-y-3 text-[15px]">
-            {headings.map((h) => (
-              <li class={h.depth === 3 ? 'pl-4' : ''}>
-                <a
-                  href={`#${h.slug}`}
-                  class="text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors block py-0.5 truncate leading-relaxed"
-                >
-                  {h.text}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <aside class="w-64 shrink-0 hidden xl:block select-none text-left">
+          <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pl-6">
+            <ul class="space-y-2.5 text-[14.5px]">
+              {headings.map((h) => (
+                <li class={h.depth === 3 ? 'pl-3.5' : ''}>
+                  <a
+                    href={`#${h.slug}`}
+                    class="text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors block py-0.5 truncate leading-snug"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </aside>
       )}
 
@@ -312,11 +315,37 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
         const copyBtn = document.getElementById('header-copy-btn');
         if (copyBtn && !copyBtn.dataset.bound) {
           copyBtn.dataset.bound = 'true';
+          const originalHTML = copyBtn.innerHTML;
           copyBtn.addEventListener('click', async () => {
-            try {
-              await navigator.clipboard.writeText(window.location.href);
-            } catch (e) {
-              console.error('Failed to copy link', e);
+            const url = window.location.href;
+            let success = false;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              try {
+                await navigator.clipboard.writeText(url);
+                success = true;
+              } catch (e) {}
+            }
+            if (!success) {
+              try {
+                const textarea = document.createElement('textarea');
+                textarea.value = url;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                success = true;
+              } catch (e) {}
+            }
+
+            if (success) {
+              copyBtn.innerHTML = `<svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+              copyBtn.setAttribute('title', 'Ссылка скопирована!');
+              setTimeout(() => {
+                copyBtn.innerHTML = originalHTML;
+                copyBtn.setAttribute('title', 'Share link');
+              }, 2000);
             }
           });
         }
