@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import { ClientRouter } from 'astro:transitions';
 import { 
   Search, Sun, Moon, Share2, ChevronDown, Eye, EyeOff, Menu, X
 } from 'lucide-astro';
@@ -46,8 +45,6 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <ClientRouter fallback="swap" />
-
     <style is:inline>
       html.props-collapsed #properties-grid-container {
         display: none !important;
@@ -87,7 +84,6 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
         }
       }
       applyEarlyState();
-      document.addEventListener('astro:after-swap', applyEarlyState);
     </script>
   </head>
   <body class="bg-[#FBFBFA] dark:bg-[#111113] text-[#18181B] dark:text-[#E4E4E7] min-h-screen flex flex-col antialiased selection:bg-zinc-300 dark:selection:bg-zinc-800">
@@ -106,7 +102,7 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
           <Menu class="w-5 h-5" />
         </button>
 
-        <a href="/" data-astro-prefetch="hover" class="flex items-center gap-2 font-bold text-zinc-950 dark:text-white hover:opacity-80 transition-opacity">
+        <a href="/" class="flex items-center gap-2 font-bold text-zinc-950 dark:text-white hover:opacity-80 transition-opacity">
           <span class="tracking-tight text-2xl font-extrabold">Wiki</span>
         </a>
       </div>
@@ -164,7 +160,6 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
                 {publicPages.map((page) => (
                   <a
                     href={`/${page.slug}`}
-                    data-astro-prefetch="hover"
                     class={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-all ${
                       currentSlug === page.slug
                         ? 'bg-[#E4E4E0] dark:bg-[#25252A] text-zinc-950 dark:text-white font-semibold'
@@ -194,7 +189,6 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
                 {privatePages.map((page) => (
                   <a
                     href={`/${page.slug}`}
-                    data-astro-prefetch="hover"
                     class={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-all ${
                       currentSlug === page.slug
                         ? 'bg-[#E4E4E0] dark:bg-[#25252A] text-zinc-950 dark:text-white font-semibold'
@@ -449,7 +443,6 @@ const privatePages = allPages.filter((p) => p.visibility === 'private');
       }
 
       document.addEventListener('DOMContentLoaded', initInteractiveLayout);
-      document.addEventListener('astro:page-load', initInteractiveLayout);
     </script>
   </body>
 </html>
