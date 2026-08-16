@@ -8,12 +8,12 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-size: 16px;
+    font-size: 17px;
   }
   
   body {
-    @apply bg-[#FBFBFA] dark:bg-[#111113] text-[#18181B] dark:text-[#E4E4E7] antialiased font-sans transition-colors duration-150 text-[16px] leading-[1.7];
-    letter-spacing: -0.01em;
+    @apply bg-[#FBFBFA] dark:bg-[#111113] text-[#18181B] dark:text-[#E4E4E7] antialiased font-sans transition-colors duration-150 text-[17.5px] leading-[1.8];
+    letter-spacing: -0.012em;
   }
 
   /* Custom Clean Minimalist Scrollbar */
@@ -32,28 +32,28 @@
   }
 }
 
-/* Hyper-Minimalist Prose with Crisp Contrast and Clean Inline Code */
+/* Hyper-Minimalist High-Legibility Editorial Prose */
 .prose {
-  @apply text-[#27272A] dark:text-[#D4D4D8] text-[16px] leading-[1.8];
+  @apply text-[#27272A] dark:text-[#D4D4D8] text-[17.5px] leading-[1.85];
 }
 
 .prose h1 {
-  @apply text-3xl sm:text-4xl font-extrabold text-[#09090B] dark:text-[#FAFAFA] mt-10 mb-4 tracking-tight;
-  letter-spacing: -0.025em;
+  @apply text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#09090B] dark:text-[#FAFAFA] mt-10 mb-5 tracking-tight;
+  letter-spacing: -0.03em;
 }
 
 .prose h2 {
-  @apply text-xl sm:text-2xl font-bold text-[#09090B] dark:text-[#FAFAFA] mt-9 mb-3.5 tracking-tight border-none pb-1;
-  letter-spacing: -0.02em;
+  @apply text-2xl sm:text-3xl font-bold text-[#09090B] dark:text-[#FAFAFA] mt-10 mb-4 tracking-tight border-none pb-1;
+  letter-spacing: -0.025em;
 }
 
 .prose h3 {
-  @apply text-lg sm:text-xl font-semibold text-[#09090B] dark:text-[#FAFAFA] mt-7 mb-2.5 tracking-tight border-none;
-  letter-spacing: -0.015em;
+  @apply text-xl sm:text-2xl font-semibold text-[#09090B] dark:text-[#FAFAFA] mt-8 mb-3 tracking-tight border-none;
+  letter-spacing: -0.02em;
 }
 
 .prose p {
-  @apply my-4 leading-[1.8];
+  @apply my-5 leading-[1.85];
 }
 
 .prose a {
@@ -62,15 +62,17 @@
 
 /* Crisp, natural inline code */
 .prose code:not(pre code) {
-  @apply font-mono text-[0.88em] px-1.5 py-0.5 rounded-md bg-[#EBEBE8] dark:bg-[#222226] text-[#18181B] dark:text-[#EDEDED] font-normal border-none;
+  @apply font-mono text-[0.9em] px-2 py-0.5 rounded-md bg-[#EBEBE8] dark:bg-[#222226] text-[#18181B] dark:text-[#EDEDED] font-normal border-none;
 }
 
+/* Formatted Code & ASCII Blocks */
 .prose pre:not(.mermaid) {
-  @apply p-5 rounded-2xl bg-[#EBEBE8] dark:bg-[#18181C] text-[#18181B] dark:text-[#EDEDED] border-none my-6 text-[14px] overflow-x-auto font-mono leading-relaxed;
+  @apply p-6 rounded-2xl bg-[#EBEBE8] dark:bg-[#18181C] text-[#18181B] dark:text-[#EDEDED] border-none my-6 text-[15px] font-mono leading-relaxed overflow-x-auto whitespace-pre;
+  tab-size: 2;
 }
 
 .prose pre:not(.mermaid) code {
-  @apply bg-transparent border-none text-inherit p-0 text-[14px];
+  @apply bg-transparent border-none text-inherit p-0 text-[15px] font-mono whitespace-pre;
 }
 
 .prose pre.mermaid {
@@ -82,22 +84,43 @@
   max-width: 100%;
 }
 
+/* Clean, Minimal Markdown Tables */
+.prose table {
+  @apply w-full my-8 text-left border-collapse overflow-x-auto block sm:table;
+}
+
+.prose thead {
+  @apply bg-[#EBEBE8] dark:bg-[#1C1C20] rounded-xl;
+}
+
+.prose th {
+  @apply py-3.5 px-4 font-bold text-[#09090B] dark:text-[#FAFAFA] text-base first:rounded-l-xl last:rounded-r-xl border-none;
+}
+
+.prose td {
+  @apply py-3.5 px-4 text-base border-b border-black/[0.04] dark:border-white/[0.04];
+}
+
+.prose tr:hover td {
+  @apply bg-[#EBEBE8]/40 dark:bg-[#1C1C20]/40;
+}
+
 .prose ul {
-  @apply list-disc list-outside pl-6 my-4 space-y-2;
+  @apply list-disc list-outside pl-6 my-5 space-y-2.5;
 }
 
 .prose ol {
-  @apply list-decimal list-outside pl-6 my-4 space-y-2;
+  @apply list-decimal list-outside pl-6 my-5 space-y-2.5;
 }
 
 .prose li {
-  @apply leading-[1.75];
+  @apply leading-[1.8];
 }
 
 .prose blockquote {
-  @apply pl-4 py-2 italic text-[#71717A] dark:text-[#A1A1AA] my-5 bg-[#EBEBE8] dark:bg-[#1C1C20] rounded-xl border-none;
+  @apply pl-5 py-2.5 italic text-[#71717A] dark:text-[#A1A1AA] my-6 bg-[#EBEBE8] dark:bg-[#1C1C20] rounded-2xl border-none text-[1.05em];
 }
 
 .prose strong {
-  @apply text-[#09090B] dark:text-[#FFFFFF] font-semibold;
+  @apply text-[#09090B] dark:text-[#FFFFFF] font-bold;
 }
